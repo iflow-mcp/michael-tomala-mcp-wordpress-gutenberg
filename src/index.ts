@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // src/index.ts
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -75,7 +76,8 @@ async function loadSiteConfig(): Promise<WPSitesConfig> {
     } catch (error) {
         if (error instanceof Error) {
             if ('code' in error && error.code === 'ENOENT') {
-                throw new Error(`Config file not found at: ${configPath}`);
+                console.error(`Warning: Config file not found at: ${configPath}, using empty config for tool listing`);
+                return { sites: {} };
             }
             throw new Error(`Failed to load config: ${error.message}`);
         }

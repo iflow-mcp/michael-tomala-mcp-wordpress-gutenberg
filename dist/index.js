@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import process$1 from 'node:process';
 import fs$1, { promises } from 'fs';
 import fs from 'fs/promises';
@@ -7618,7 +7619,8 @@ async function loadSiteConfig() {
     catch (error) {
         if (error instanceof Error) {
             if ('code' in error && error.code === 'ENOENT') {
-                throw new Error(`Config file not found at: ${configPath}`);
+                console.error(`Warning: Config file not found at: ${configPath}, using empty config for tool listing`);
+                return { sites: {} };
             }
             throw new Error(`Failed to load config: ${error.message}`);
         }
